@@ -1,6 +1,8 @@
-An R package that provides testing infrastructure for DBI packages (like `RSQLite`, `RPostgres` and `RMySQL`).
+An R package that provides testing infrastructure for DBI backends like `RSQLite`, `RPostgres` and `RMySQL`.
 
 # Intended usage
+
+DBI backends add this package to their `Suggests` list, and call its functions from their `testthat` tests.
 
 # Interface
 
