@@ -6,19 +6,27 @@ DBI backends add this package to their `Suggests` list, and call its functions f
 
 # Design goals
 
-- Simplicity: Simple to use for authors of DBI backends
+- Simplicity: Easy to use for authors of DBI backends
 - Completeness: The entire feature set of DBI should be testable only through calls to this package
 - Opt-out: There should be a way to opt out of certain tests (e.g., if a part of the DBI is not implemented)
 
 # Interface
 
-The connection to the database should be established by the caller -- there is no need to replicate `dbConnect()` functionality. 
+The connection to the database should be established by the caller -- there is no need to replicate `dbConnect()` functionality.
 
-It should be possible to run the entire test suite with one single function call. This makes using the `DBItest` package for testing as simple as adding a file with the following contents to `tests/testthat`:
+It should be possible to run the entire test suite with one single function call. Example file (in `tests/testthat`):
 
 ```
-DBItest::test_all()
+con <- dbConnect(...)
+DBItest::test_all(con)
 ```
+
+This function will call `testthat::context()` and `testthat::test_that()` as appropriate -- tight coupling with `testthat`. Support for `RUnit` can be added later if necessary.
+
+Running only parts of the test suite will be supported, via helper functions (`DBItest::test_xxx(con)`) and a function that takes an argument (`DBItest::test_some(con, what)`). In `test_some`, `what` can be a vector.
+
+
+
 
 
 # Other features
@@ -27,4 +35,5 @@ DBItest::test_all()
 
 # Open questions
 
+- `test_all()` and `test_some()`, or `test()` with optional argument?
 - Licensing? Copyright holder?
