@@ -88,6 +88,7 @@ This section describes a list of features tested by the `DBItest` package: Gener
     - Consistency: Data in = data out
     - SQL keywords as column names
     - Use quotes in column names and data
+    - `NA` <-> `NULL`
 - `dbBegin`, `dbCommit`, `dbRollback`
     - ACID properties
 - `dbGetException`
