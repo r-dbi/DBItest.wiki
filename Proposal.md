@@ -3,7 +3,7 @@ This proposal describes an R package that provides testing infrastructure for DB
 The design goals are:
 
 - Simplicity: Easy to use for authors of DBI backends
-- Completeness: The entire feature set of DBI should be testable only through calls to this package
+- Completeness:  This package should test the entire feature set of DBI
 - Opt-out: There should be a way to opt out of certain tests (e.g., if a part of the DBI is not implemented)
 
 A brief [interface specification](https://github.com/krlmlr/DBItest/wiki/Proposal#interface) and [a list of features tested](https://github.com/krlmlr/DBItest/wiki/Proposal#what-is-tested) are presented below.
