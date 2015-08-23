@@ -45,20 +45,11 @@ The tests run on an initially empty database and create/destroy everything they 
 
 # What is tested
 
-## Interface compliance
+## General
 
-As in `DBI::dbiCheckCompliance`.
-
-## Character encoding
-
-- Non-ASCII characters are preserved
-
-## Read-only vs. read-write
-
-In read-only mode, all write request should result in an error.
-
-## DBI implementations
-
+- Interface compliance: as in `DBI::dbiCheckCompliance`
+- Character encoding: Non-ASCII characters are preserved
+- Read-only vs. read-write: In read-only mode, all write request should result in an error.
 - `dbGetQuery`
     - Single values
     - Single columns
