@@ -38,7 +38,7 @@ Opt-out is implemented using [inversion of control](https://en.wikipedia.org/wik
 - UTF-8 support
 - Prepared statements (`dbBind`)
 
-Testing packages written from scratch will be possible. A "work in progress" feature will skip the test for DBI conformity (see below) and only test those methods that are available in the package.
+Testing packages written from scratch will be possible. Special "work in progress" properties in the DBI backend indicate which parts of DBI are implemented (or not); the tests will skip those parts that are marked as broken.
 
 
 ## Read-only databases
