@@ -14,7 +14,7 @@ This section describes the contract that DBI backends must follow to use the `DB
 
 ## Functions
 
-It should be possible to run the entire test suite with one single function call. Example file (in `tests/testthat`):
+The entire test suite can be run with one single function call. Example file (in `tests/testthat`):
 
 ```
 DBItest::test_all(Driver(), connect_args = list(...))
@@ -22,9 +22,9 @@ DBItest::test_all(Driver(), connect_args = list(...))
 
 Testing is tightly coupled with `testthat` -- the `test_all` function will call `testthat::context()` and `testthat::test_that()` as appropriate. Support for `RUnit` can be added later if necessary.
 
-Running only parts of the test suite will be supported, via helper functions (`DBItest::test_xxx(drv, connect_args)`) and a function that takes an argument (`DBItest::test_some(drv, what, connect_args)`). In `test_some`, `what` can be a vector. This makes it easy to run the tests from a console when working on a backend.
+Running only parts of the test suite is supported, via helper functions (`DBItest::test_xxx(drv, connect_args)`) and a function that takes an argument (`DBItest::test_some(drv, what, connect_args)`). In `test_some`, `what` can be a vector. This makes it easy to run the tests from a console when working on a backend.
 
-The `connect_args` are queried from a global option by default.
+If `connect_args` is NULL, the connection parameters are queried from a global option.
 
 
 ## Opt-out
