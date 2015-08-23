@@ -21,11 +21,11 @@ con <- dbConnect(...)
 DBItest::test_all(con)
 ```
 
-This function will call `testthat::context()` and `testthat::test_that()` as appropriate -- tight coupling with `testthat`. Support for `RUnit` can be added later if necessary.
+Testing is tightly coupled with `testthat` -- the `test_all` function will call `testthat::context()` and `testthat::test_that()` as appropriate. Support for `RUnit` can be added later if necessary.
 
 Running only parts of the test suite will be supported, via helper functions (`DBItest::test_xxx(con)`) and a function that takes an argument (`DBItest::test_some(con, what)`). In `test_some`, `what` can be a vector.
 
-Opt-out is implemented using [inversion of control](https://en.wikipedia.org/wiki/Inversion_of_control). The DBI backends state which parts of DBI they support to what extent (and therefore can be tested). With this approach, the test logic is not coded explicitly into each backend, but queried as necessary.
+Opt-out is implemented using [inversion of control](https://en.wikipedia.org/wiki/Inversion_of_control). The DBI backends state which parts of DBI they support to what extent (and therefore can be tested). With this approach, the test logic is not coded explicitly into each backend, but queried as necessary. OLE DB and ODBC have similar facilities. For querying the information, a new function should be part of the DBI interface: `dbGetFeature`, signature: `DBIDriver, character` and, if necessary, `DBIConnection, character`.
 
 
 
@@ -33,7 +33,12 @@ Opt-out is implemented using [inversion of control](https://en.wikipedia.org/wik
 
 - Character encoding
 
+# Not tested
+
+- `dbConnect` and `dbDisconnect`
+
 # Open questions
 
 - `test_all()` and `test_some()`, or `test()` with optional argument?
+- Compliance testing: 
 - Licensing? Copyright holder?
