@@ -29,14 +29,40 @@ The `connect_args` are queried from a global option by default.
 
 ## Opt-out
 
-Opt-out is implemented using [inversion of control](https://en.wikipedia.org/wiki/Inversion_of_control). The DBI backends state which parts of DBI they support to what extent (and therefore can be tested). With this approach, the test logic is not coded explicitly into each backend, but queried as necessary. OLE DB and ODBC have similar facilities. For querying the information, a new function should be part of the DBI interface: `dbGetFeature`, signature: `DBIDriver, character` and, if necessary, `DBIConnection, character`. This function accepts a property name and returns a value, which can theoretically depend on the connection. Unknown properties should return a default value (NULL or NA) to allow further extensions. The list of valid properties is part of the DBI specification.
+Opt-out is implemented using [inversion of control](https://en.wikipedia.org/wiki/Inversion_of_control). The DBI backends state which parts of DBI they support to what extent (and therefore can be tested). With this approach, the test logic is not coded explicitly into each backend, but queried as necessary. OLE DB and ODBC have similar facilities. For querying the information, a new function should be part of the DBI interface: `dbGetFeature`, signature: `DBIDriver, character` and, if necessary, `DBIConnection, character`. This function accepts a property name and returns a value, which can theoretically depend on the connection. Unknown properties should return a default value (NULL or NA) to allow further extensions. The list of valid properties is part of the DBI specification. Obvious candidates:
 
+- Read-only or read/write
+- Transaction support (nested?)
+- Data types
+- Listing connections (see `RSQLite`)
+- UTF-8 support
+
+
+## Read-only databases
+
+The tests run on an initially empty database and create/destroy everything they need for testing. This is not possible with read-only databases -- here, a few tables with specified contents are expected to exist in the database when running the tests. The package will provide the data as data frames, and a helper function that adds these data frames to a DBI connection.
 
 # What is tested
 
 ## Interface compliance
 
 As in `DBI::dbiCheckCompliance`.
+
+## Character encoding
+
+- Non-ASCII characters are preserved
+
+## Read-only vs. read-write
+
+In read-only mode, all write request should result in an error.
+
+## DBI implementations
+
+- `dbGetQuery`
+    - Single values
+    - Single columns
+    - Single rows
+    - Multicolumn + multirow
 
 ## Driver
 
@@ -51,41 +77,38 @@ As in `DBI::dbiCheckCompliance`.
 
 ## Connection
 
-- `dbDisconnect`: When testing `dbListConnections`
+- `dbDisconnect`, `dbIsValid`: When testing `dbListConnections`
 - `dbGetInfo`
     - Are necessary elements present?
-- `dbSendQuery`
+- `dbQuoteString`, `dbQuoteIdentifier`
+    - Quoting rules
+    - Quote quoted string
+    - Check result of `SELECT <dbQuoteString(...)>`, especially for corner cases
+- `dbWriteTable`, `dbReadTable`, `dbExistsTable`, `dbListTables`, `dbListFields`, `dbRemoveTable`
+    - Work as expected
+    - Duplicate tables
+    - Consistency: Data in = data out
+    - SQL keywords as column names
+    - Use quotes in column names and data
+- `dbBegin`, `dbCommit`, `dbRollback`
+    - ACID properties
 - `dbGetException`
+    - Is available after triggering an error
+    - Changes when triggering another error
 - `dbListResults`
-- `dbListFields`
-- `dbListTables`
-- `dbReadTable`
-- `dbWriteTable`
-- `dbExistsTable`
-- `dbRemoveTable`
-- `dbBegin`
-- `dbCommit`
-- `dbRollback`
-- `dbIsValid`
-- `dbQuoteString`
-- `dbQuoteIdentifier`
+    - Changes if sending query and clearing result
+- `dbSendQuery`
+
 
 ## Result
+
 - `dbIsValid`
 - `dbFetch`
 - `dbClearResult`
 - `dbColumnInfo`
 
-# Other features
-
-- Character encoding
-
-# Not tested
-
-- `dbConnect` and `dbDisconnect`
-
 # Open questions
 
 - `test_all()` and `test_some()`, or `test()` with optional argument?
-- 
+- optional (?) interfaces, e.g. `dbGetInfo` for `Result`
 - Licensing? Copyright holder?
