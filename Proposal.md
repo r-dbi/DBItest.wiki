@@ -32,6 +32,41 @@ Running only parts of the test suite will be supported, via helper functions (`D
 Opt-out is implemented using [inversion of control](https://en.wikipedia.org/wiki/Inversion_of_control). The DBI backends state which parts of DBI they support to what extent (and therefore can be tested). With this approach, the test logic is not coded explicitly into each backend, but queried as necessary. OLE DB and ODBC have similar facilities. For querying the information, a new function should be part of the DBI interface: `dbGetFeature`, signature: `DBIDriver, character` and, if necessary, `DBIConnection, character`. This function accepts a property name and returns a value, which can theoretically depend on the connection. Unknown properties should return a default value (NULL or NA) to allow further extensions. The list of valid properties is part of the DBI specification.
 
 
+# What the package tests
+
+## Driver
+
+- `dbGetInfo`
+- `dbConnect`
+- `dbUnloadDriver`
+- `dbListConnections`
+- `dbDataType`
+
+## Connection
+
+- `dbDisconnect`
+- `dbGetInfo`
+- `dbSendQuery`
+- `dbGetException`
+- `dbListResults`
+- `dbListFields`
+- `dbListTables`
+- `dbReadTable`
+- `dbWriteTable`
+- `dbExistsTable`
+- `dbRemoveTable`
+- `dbBegin`
+- `dbCommit`
+- `dbRollback`
+- `dbIsValid`
+- `dbQuoteString`
+- `dbQuoteIdentifier`
+
+## Result
+- `dbIsValid`
+- `dbFetch`
+- `dbClearResult`
+- `dbColumnInfo`
 
 # Other features
 
