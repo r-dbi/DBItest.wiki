@@ -14,38 +14,46 @@ DBI backends add this package to their `Suggests` list, and call its functions f
 
 ## Functions
 
-The connection to the database should be established by the caller -- there is no need to replicate `dbConnect()` functionality.
-
 It should be possible to run the entire test suite with one single function call. Example file (in `tests/testthat`):
 
 ```
-con <- dbConnect(...)
-DBItest::test_all(con)
+DBItest::test_all(Driver(), connect_args = list(...))
 ```
 
 Testing is tightly coupled with `testthat` -- the `test_all` function will call `testthat::context()` and `testthat::test_that()` as appropriate. Support for `RUnit` can be added later if necessary.
 
-Running only parts of the test suite will be supported, via helper functions (`DBItest::test_xxx(con)`) and a function that takes an argument (`DBItest::test_some(con, what)`). In `test_some`, `what` can be a vector. This makes it easy to run the tests from a console when working on a backend.
+Running only parts of the test suite will be supported, via helper functions (`DBItest::test_xxx(drv, connect_args)`) and a function that takes an argument (`DBItest::test_some(drv, what, connect_args)`). In `test_some`, `what` can be a vector. This makes it easy to run the tests from a console when working on a backend.
+
+The `connect_args` are queried from a global option by default.
+
 
 ## Opt-out
 
 Opt-out is implemented using [inversion of control](https://en.wikipedia.org/wiki/Inversion_of_control). The DBI backends state which parts of DBI they support to what extent (and therefore can be tested). With this approach, the test logic is not coded explicitly into each backend, but queried as necessary. OLE DB and ODBC have similar facilities. For querying the information, a new function should be part of the DBI interface: `dbGetFeature`, signature: `DBIDriver, character` and, if necessary, `DBIConnection, character`. This function accepts a property name and returns a value, which can theoretically depend on the connection. Unknown properties should return a default value (NULL or NA) to allow further extensions. The list of valid properties is part of the DBI specification.
 
 
-# What the package tests
+# What is tested
+
+## Interface compliance
+
+As in `DBI::dbiCheckCompliance`.
 
 ## Driver
 
+- `dbConnect`: Implicitly
+- `dbUnloadDriver`: Not tested
 - `dbGetInfo`
-- `dbConnect`
-- `dbUnloadDriver`
+    - Are necessary elements present?
 - `dbListConnections`
+    - Is list of connections changed when connection is made?
 - `dbDataType`
+    - Is there an equivalent for each R data type (logical, integer, numeric, date, character, ...)
 
 ## Connection
 
-- `dbDisconnect`
+- `dbDisconnect`: When testing `dbListConnections`
 - `dbGetInfo`
+    - Are necessary elements present?
 - `dbSendQuery`
 - `dbGetException`
 - `dbListResults`
@@ -79,5 +87,5 @@ Opt-out is implemented using [inversion of control](https://en.wikipedia.org/wik
 # Open questions
 
 - `test_all()` and `test_some()`, or `test()` with optional argument?
-- Compliance testing: 
+- 
 - Licensing? Copyright holder?
