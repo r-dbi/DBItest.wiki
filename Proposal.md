@@ -36,6 +36,7 @@ Opt-out is implemented using [inversion of control](https://en.wikipedia.org/wik
 - Data types
 - Listing connections (see `RSQLite`)
 - UTF-8 support
+- Prepared statements (`dbBind`)
 
 
 ## Read-only databases
@@ -98,17 +99,20 @@ In read-only mode, all write request should result in an error.
 - `dbListResults`
     - Changes if sending query and clearing result
 - `dbSendQuery`
+    - Implicitly, see tests for `Result`
 
 
 ## Result
 
-- `dbIsValid`
-- `dbFetch`
-- `dbClearResult`
-- `dbColumnInfo`
+- `dbClearResult`, `dbIsValid`
+    - Becomes invalid after clearing
+- `dbFetch`, `dbColumnInfo`, `dbGetRowsAffected`, `dbGetRowCount`, `dbHasCompleted`, `dbGetStatement`
+    - Data in = data out
+- `dbBind`
+    - Create parametrized query
+    - Test with different inputs
 
 # Open questions
 
 - `test_all()` and `test_some()`, or `test()` with optional argument?
-- optional (?) interfaces, e.g. `dbGetInfo` for `Result`
 - Licensing? Copyright holder?
