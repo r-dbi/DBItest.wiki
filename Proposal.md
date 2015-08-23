@@ -1,12 +1,16 @@
-An R package that provides testing infrastructure for DBI backends like `RSQLite`, `RPostgres` and `RMySQL`. DBI backends add this package to their `Suggests` list, and call its functions as part of their automated tests.
+This proposal describes an R package that provides testing infrastructure for DBI backends like `RSQLite`, `RPostgres` and `RMySQL`. DBI backends add this package to their `Suggests` list, and call its functions as part of their automated tests.
 
-# Design goals
+The design goals are:
 
 - Simplicity: Easy to use for authors of DBI backends
 - Completeness: The entire feature set of DBI should be testable only through calls to this package
 - Opt-out: There should be a way to opt out of certain tests (e.g., if a part of the DBI is not implemented)
 
+A brief interface specification and a list of features tested are presented below.
+
 # Interface
+
+This section describes the contract that DBI backends must follow to use the `DBItest` package.
 
 ## Functions
 
@@ -40,6 +44,8 @@ Opt-out is implemented using [inversion of control](https://en.wikipedia.org/wik
 The tests run on an initially empty database and create/destroy everything they need for testing. This is not possible with read-only databases -- here, a few tables with specified contents are expected to exist in the database when running the tests. The package will provide the data as data frames, and a helper function that adds these data frames to a DBI connection.
 
 # What is tested
+
+This section describes a list of features tested by the `DBItest` package: General tests, and which aspects are tested for the methods of each class.
 
 ## General
 
