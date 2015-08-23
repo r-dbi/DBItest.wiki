@@ -25,7 +25,7 @@ This function will call `testthat::context()` and `testthat::test_that()` as app
 
 Running only parts of the test suite will be supported, via helper functions (`DBItest::test_xxx(con)`) and a function that takes an argument (`DBItest::test_some(con, what)`). In `test_some`, `what` can be a vector.
 
-
+Opt-out is implemented using [inversion of control](https://en.wikipedia.org/wiki/Inversion_of_control). The DBI backends state which parts of DBI they support to what extent (and therefore can be tested). With this approach, the test logic is not coded explicitly into each backend, but queried as necessary.
 
 
 
