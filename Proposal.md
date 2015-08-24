@@ -89,6 +89,7 @@ This section describes a list of features tested by the `DBItest` package: Gener
     - SQL keywords as column names
     - Use quotes in column names and data
     - `NA` <-> `NULL`
+    - 64-bit integers
 - `dbBegin`, `dbCommit`, `dbRollback`
     - ACID properties
 - `dbGetException`
