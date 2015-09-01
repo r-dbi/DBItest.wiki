@@ -49,7 +49,7 @@ This section describes a list of features tested by the `DBItest` package: Gener
 
 - Interface compliance: as in `DBI::dbiCheckCompliance`
 - Character encoding: Non-ASCII characters are preserved
-- Read-only vs. read-write: In read-only mode, all write request should result in an error.
+- Read-only vs. read-write: In read-only mode, all write requests should result in an error.
 - `dbGetQuery`
     - Single values
     - Single columns
