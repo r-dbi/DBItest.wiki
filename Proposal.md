@@ -89,6 +89,8 @@ Create data in database using the DB's SQL dialect, and compare results in R.
     - Consistency: Data in = data out
     - SQL keywords as column names
     - Use quotes in column names and data
+    - Character encoding: Non-ASCII characters are preserved
+    - Time (as UTC, with or without timezone)
     - `NA` <-> `NULL`
     - 64-bit integers
 - `dbBegin`, `dbCommit`, `dbRollback`
