@@ -48,7 +48,6 @@ This section describes a list of features tested by the `DBItest` package: Gener
 ## General
 
 - Interface compliance: as in `DBI::dbiCheckCompliance`
-- Character encoding: Non-ASCII characters are preserved
 - Read-only vs. read-write: In read-only mode, all write requests should result in an error.
 - `dbGetQuery`
     - Single values
@@ -57,6 +56,15 @@ This section describes a list of features tested by the `DBItest` package: Gener
     - Multicolumn + multirow
 - `dbGetFeature`
     - Data type is correct (or NA/NULL)
+    
+## Data translation DB -> R
+
+Create data in database using the DB's SQL dialect, and compare results in R.
+ 
+- Character encoding: Non-ASCII characters are preserved
+- Time as UTC
+- NA <-> NULL
+- 64-bit integers
 
 ## Driver
 
