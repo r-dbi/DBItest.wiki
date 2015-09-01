@@ -34,7 +34,21 @@ The tests run on an initially empty database and create/destroy everything they 
 
 # What is tested
 
-This section describes a list of features tested by the `DBItest` package: General tests, and which aspects are tested for the methods of each class.
+This section describes a list of features tested by the `DBItest` package: General tests, and which aspects are tested for the methods of each class. The first few tests below correspond to sections in the backend vignette.
+
+## Getting started
+
+- Test package dependencies
+
+## Driver
+
+- `dbConnect`: Tested implicitly
+- `dbGetInfo`
+    - Are necessary elements present?
+- `dbDataType`
+    - Is there an equivalent for each R data type (logical, integer, numeric, date, character, ...)
+- Repeated load, connect, disconnect, and unload works
+- Constructor exists and is named like the package
 
 ## General
 
@@ -56,14 +70,6 @@ Create data in database using the DB's SQL dialect, and compare results in R.
 - Time as UTC
 - NA <-> NULL
 - 64-bit integers
-
-## Driver
-
-- `dbConnect`: Implicitly
-- `dbGetInfo`
-    - Are necessary elements present?
-- `dbDataType`
-    - Is there an equivalent for each R data type (logical, integer, numeric, date, character, ...)
 
 ## Connection
 
