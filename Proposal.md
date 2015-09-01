@@ -14,30 +14,21 @@ This section describes the contract that DBI backends must follow to use the `DB
 
 ## Functions
 
-The entire test suite can be run with one single function call. Example file (in `tests/testthat`):
+The package exports *tester functions* which test a certain aspect of the DBI interface, as described below. Each tester function allows tweaking and/or skipping tests via a simple key-value interface (named list provided by the caller). These functions are intended to be called by files living in `tests/testthat`. Testing is tightly coupled with `testthat` -- the tester functions will call `testthat::context()` and `testthat::test_that()` as appropriate. Support for `RUnit` can be added later if necessary.
 
+The driver and the connection arguments are stored in a *context*. There is one active context that is used by default when no context is given explicitly. This avoids specifying the same information each and every time, and simplifies creating the tests and interactive use.
+
+Examples:
+
+```{r}
+make_context <- function(drv, connect_args, set_as_default = TRUE) { ... }
+set_default_context <- function(ctx) { ... }
+get_default_context <- function() { ... }
+test_general <- function(options = NULL, ctx = get_default_context()) { ... }
+test_data_translation <- function(options = NULL, ctx = get_default_context()) { ... }
 ```
-DBItest::test_all(Driver(), connect_args = list(...))
-```
 
-Testing is tightly coupled with `testthat` -- the `test_all` function will call `testthat::context()` and `testthat::test_that()` as appropriate. Support for `RUnit` can be added later if necessary.
-
-Running only parts of the test suite is supported, via helper functions (`DBItest::test_xxx(drv, connect_args)`) and a function that takes an argument (`DBItest::test_some(drv, what, connect_args)`). In `test_some`, `what` can be a vector. This makes it easy to run the tests from a console when working on a backend.
-
-If `connect_args` is NULL, the connection parameters are queried from a global option.
-
-
-## Opt-out
-
-Opt-out is implemented using [inversion of control](https://en.wikipedia.org/wiki/Inversion_of_control). The DBI backends state which parts of DBI they support to what extent (and therefore can be tested). With this approach, the test logic is not coded explicitly into each backend, but queried by `DBItest` as necessary. OLE DB and ODBC have similar facilities. For querying the information, a new function should be part of the DBI interface: `dbGetFeature`, signature: `DBIDriver, character` and, if necessary, `DBIConnection, character`. This function accepts a property name and returns a value, which can theoretically depend on the connection. Unknown properties should return a default value (NULL or NA) to allow further extensions. The list of valid properties, their type, and the default value, is part of the DBI specification. Obvious candidates:
-
-- Transaction support (nested?)
-- Data types
-- Listing connections (see `RSQLite`)
-- UTF-8 support
-- Prepared statements (`dbBind`)
-
-Testing packages written from scratch will be possible. Special "work in progress" properties in the DBI backend indicate which parts of DBI are implemented (or not); the tests will skip those parts that are marked as broken.
+Testing packages written from scratch will be possible. For this, the test functions are organized in a sensible manner, similar to the order given in the [vignette on creating a DBI backend](https://github.com/rstats-db/DBI/blob/master/vignettes/backend.Rmd).
 
 The tests run on an initially empty database and create/destroy everything they need for testing. This is not possible with read-only databases, therefore testing read-only databases is not supported.
 
@@ -121,6 +112,43 @@ Create data in database using the DB's SQL dialect, and compare results in R.
 - `dbUnloadDriver`: Deprecated
 - `dbListConnections`: Will be deprecated
 
+
+# Inversion of control
+
+This section describes an alternative definition for the package's interface
+using [inversion of control](https://en.wikipedia.org/wiki/Inversion_of_control).
+
+## Functions
+
+The entire test suite can be run with one single function call. Example file (in `tests/testthat`):
+
+```
+DBItest::test_all(Driver(), connect_args = list(...))
+```
+
+Testing is tightly coupled with `testthat` -- the `test_all` function will call `testthat::context()` and `testthat::test_that()` as appropriate. Support for `RUnit` can be added later if necessary.
+
+Running only parts of the test suite is supported, via helper functions (`DBItest::test_xxx(drv, connect_args)`) and a function that takes an argument (`DBItest::test_some(drv, what, connect_args)`). In `test_some`, `what` can be a vector. This makes it easy to run the tests from a console when working on a backend.
+
+If `connect_args` is NULL, the connection parameters are queried from a global option.
+
+
+## Opt-out
+
+The DBI backends state which parts of DBI they support to what extent (and therefore can be tested). With this approach, the test logic is not coded explicitly into each backend, but queried by `DBItest` as necessary. OLE DB and ODBC have similar facilities. For querying the information, a new function should be part of the DBI interface: `dbGetFeature`, signature: `DBIDriver, character` and, if necessary, `DBIConnection, character`. This function accepts a property name and returns a value, which can theoretically depend on the connection. Unknown properties should return a default value (NULL or NA) to allow further extensions. The list of valid properties, their type, and the default value, is part of the DBI specification. Obvious candidates:
+
+- Transaction support (nested?)
+- Supported data types
+- SQL names for data types
+- Listing connections (see `RSQLite`)
+- UTF-8 support
+- Prepared statements (`dbBind`)
+
+Further properties are added as necessary.
+
+Testing packages written from scratch will be possible. Special "work in progress" properties in the DBI backend indicate which parts of DBI are implemented (or not); the tests will skip those parts that are marked as broken.
+
+The tests run on an initially empty database and create/destroy everything they need for testing. This is not possible with read-only databases, therefore testing read-only databases is not supported.
 
 # Open questions
 
