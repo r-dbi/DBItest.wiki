@@ -110,6 +110,8 @@ Create data in database using the DB's SQL dialect, and compare results in R.
     - Becomes invalid after clearing
 - `dbFetch`, `dbColumnInfo`, `dbGetRowsAffected`, `dbGetRowCount`, `dbHasCompleted`, `dbGetStatement`
     - Data in = data out
+    - Closing result set when fetching only part of the data
+    - Queries that don't return results
 - `dbBind`
     - Create parametrized query
     - Test with different inputs
