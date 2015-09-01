@@ -31,7 +31,6 @@ If `connect_args` is NULL, the connection parameters are queried from a global o
 
 Opt-out is implemented using [inversion of control](https://en.wikipedia.org/wiki/Inversion_of_control). The DBI backends state which parts of DBI they support to what extent (and therefore can be tested). With this approach, the test logic is not coded explicitly into each backend, but queried by `DBItest` as necessary. OLE DB and ODBC have similar facilities. For querying the information, a new function should be part of the DBI interface: `dbGetFeature`, signature: `DBIDriver, character` and, if necessary, `DBIConnection, character`. This function accepts a property name and returns a value, which can theoretically depend on the connection. Unknown properties should return a default value (NULL or NA) to allow further extensions. The list of valid properties, their type, and the default value, is part of the DBI specification. Obvious candidates:
 
-- Read-only or read/write
 - Transaction support (nested?)
 - Data types
 - Listing connections (see `RSQLite`)
@@ -40,10 +39,7 @@ Opt-out is implemented using [inversion of control](https://en.wikipedia.org/wik
 
 Testing packages written from scratch will be possible. Special "work in progress" properties in the DBI backend indicate which parts of DBI are implemented (or not); the tests will skip those parts that are marked as broken.
 
-
-## Read-only databases
-
-The tests run on an initially empty database and create/destroy everything they need for testing. This is not possible with read-only databases -- here, a few tables with specified contents are expected to exist in the database when running the tests. The package will provide the data as data frames, and a helper function that adds these data frames to a DBI connection.
+The tests run on an initially empty database and create/destroy everything they need for testing. This is not possible with read-only databases, therefore testing read-only databases is not supported.
 
 # What is tested
 
