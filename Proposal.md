@@ -69,11 +69,8 @@ Create data in database using the DB's SQL dialect, and compare results in R.
 ## Driver
 
 - `dbConnect`: Implicitly
-- `dbUnloadDriver`: Not tested
 - `dbGetInfo`
     - Are necessary elements present?
-- `dbListConnections`
-    - Is list of connections changed when connection is made?
 - `dbDataType`
     - Is there an equivalent for each R data type (logical, integer, numeric, date, character, ...)
 
@@ -114,6 +111,12 @@ Create data in database using the DB's SQL dialect, and compare results in R.
 - `dbBind`
     - Create parametrized query
     - Test with different inputs
+
+## Not tested
+
+- `dbUnloadDriver`: Deprecated
+- `dbListConnections`: Will be deprecated
+
 
 # Open questions
 
