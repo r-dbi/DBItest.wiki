@@ -111,7 +111,7 @@ This section describes a list of features tested by the `DBItest` package. The s
     - Consistency: Data in = data out
 - `dbListTables`, `dbExistsTable`, `dbRemoveTable`
     - Work as expected
-    - Create new table just for testing that it appears in `dbListTables`
+    - New table appears in `dbListTables`
 - Data translation R -> DB -> R via `dbWriteTable` and `dbReadTable`
     - SQL keywords as column names
     - Use quotes in column names and data
