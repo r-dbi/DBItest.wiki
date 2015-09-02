@@ -37,6 +37,8 @@ This section describes a list of features tested by the `DBItest` package. The s
 ## Getting started
 
 - Test package dependencies
+    - Depends on `DBI`
+    - Imports `methods`
 
 ## Driver
 
