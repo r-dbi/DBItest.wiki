@@ -24,17 +24,15 @@ Examples:
 make_context <- function(drv, connect_args, set_as_default = TRUE) { ... }
 set_default_context <- function(ctx) { ... }
 get_default_context <- function() { ... }
-test_general <- function(options = NULL, ctx = get_default_context()) { ... }
-test_data_translation <- function(options = NULL, ctx = get_default_context()) { ... }
+test_driver <- function(options = NULL, ctx = get_default_context()) { ... }
+test_connection <- function(options = NULL, ctx = get_default_context()) { ... }
 ```
-
-Testing packages written from scratch will be possible. For this, the test functions are organized in a sensible manner, similar to the order given in the [vignette on creating a DBI backend](https://github.com/rstats-db/DBI/blob/master/vignettes/backend.Rmd).
 
 The tests run on an initially empty database and create/destroy everything they need for testing. This is not possible with read-only databases, therefore testing read-only databases is not supported.
 
 # What is tested
 
-This section describes a list of features tested by the `DBItest` package: General tests, and which aspects are tested for the methods of each class. The first few tests below correspond to sections in the backend vignette.
+This section describes a list of features tested by the `DBItest` package. The first few sections below correspond to sections in the [backend vignette](https://github.com/rstats-db/DBI/blob/master/vignettes/backend.Rmd). Each section or bullet point corresponds to to a tester function. This allows incremental testing packages written from scratch using a [test-first approach](https://en.wikipedia.org/wiki/Test-driven_development) without having too many failing tests. Completing a (part of a) section in the vignette corresponds to a stable state of the driver with a defined feature set and no failing tests. Conversely, the backend vignette should be updated to show how to implement testing right from the start.
 
 ## Getting started
 
@@ -67,7 +65,11 @@ This section describes a list of features tested by the `DBItest` package: Gener
         ```
     - Test an invalid query
 - `dbFetch`, `dbHasCompleted`, `dbClearResult`
-    - Test queries that supply constants
+    - Test queries that supply constants, e.g.:
+        ```
+        SELECT 1 as a UNION SELECT 2;
+        SELECT 1 as a, 2 as b;
+        ```
     - Fetch single rows
     - Fetch multiple rows
     - Fetch more rows than available
