@@ -32,7 +32,7 @@ The tests run on an initially empty database and create/destroy everything they 
 
 # What is tested
 
-This section describes a list of features tested by the `DBItest` package. The subsections below correspond to sections in the [backend vignette](https://github.com/rstats-db/DBI/blob/master/vignettes/backend.Rmd). Each section or bullet point corresponds to to a tester function. This allows incremental testing packages written from scratch using a [test-first approach](https://en.wikipedia.org/wiki/Test-driven_development) without having too many failing tests. Completing a (part of a) section in the vignette corresponds to a stable state of the driver with a well-defined feature set and no failing tests. Conversely, the backend vignette should be updated to show how to implement testing right from the start.
+This section describes a list of features tested by the `DBItest` package. The subsections below correspond to sections in the [backend vignette](https://github.com/rstats-db/DBI/blob/master/vignettes/backend.Rmd) ([permalink](https://github.com/rstats-db/DBI/blob/f5bd553d0223f1e937bdef686b104a92bd4eaf65/vignettes/backend.Rmd)). Each section or bullet point corresponds to to a tester function. This allows incremental testing packages written from scratch using a [test-first approach](https://en.wikipedia.org/wiki/Test-driven_development) without having too many failing tests. Completing a (part of a) section in the vignette corresponds to a stable state of the driver with a well-defined feature set and no failing tests. Conversely, the backend vignette should be updated to show how to implement testing right from the start.
 
 ## Getting started
 
