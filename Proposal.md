@@ -14,7 +14,7 @@ This section describes the contract that DBI backends must follow to use the `DB
 
 ## Functions
 
-The package exports *tester functions* which test a certain aspect of the DBI interface, as described below. In turn, each tester function defines named sub-tests. These tester functions are intended to be called by files living in `tests/testthat`. Testing is tightly coupled with `testthat` -- the tester functions will call `testthat::context()` and `testthat::test_that()` as appropriate. Support for `RUnit` can be added later if necessary.
+The package exports *tester functions* which test a certain aspect of the DBI interface, as described below. In turn, each tester function defines named sub-tests. These tester functions are intended to be called by files living in `tests/testthat`. Testing is tightly coupled with `testthat` -- the tester functions will call `testthat::context()` once and `testthat::test_that()` for each sub-test. Support for `RUnit` can be added later if necessary.
 
 Selected sub-tests can be skipped by name. The driver, the connection arguments, and (if necessary) options that tweak the tests are stored in a *context*. There is one active context that is used by default when no context is given explicitly. This avoids specifying the same information with each call, and simplifies creating the tests and interactive use.
 
