@@ -54,7 +54,6 @@ This section describes a list of features tested by the `DBItest` package. The f
     - Repeated load, connect, disconnect, and unload works
 - `show` method
 
-
 ## Results
 
 - `dbSendQuery`
@@ -82,6 +81,21 @@ This section describes a list of features tested by the `DBItest` package. The f
 
 ## SQL methods
 
+- `dbQuoteString`, `dbQuoteIdentifier`
+    - Quoting rules
+    - Quote quoted string
+    - Check result of `SELECT <dbQuoteString(...)>`, especially for corner cases
+
+- `dbWriteTable` and `dbReadTable`
+    - Work as expected
+    - Duplicate tables
+    - Consistency: Data in = data out
+    - SQL keywords as column names
+    - Use quotes in column names and data
+
+- `dbListTables`, `dbExistsTable`, `dbRemoveTable`
+    - Work as expected
+    - Create new table just for testing that it appears in `dbListTables`
 
 
 ## General
@@ -105,22 +119,11 @@ Create data in database using the DB's SQL dialect, and compare results in R.
 - `dbIsValid`: When testing `dbListConnections`
 - `dbGetInfo`
     - Are necessary elements present?
-- `dbQuoteString`, `dbQuoteIdentifier`
-    - Quoting rules
-    - Quote quoted string
-    - Check result of `SELECT <dbQuoteString(...)>`, especially for corner cases
 - `dbWriteTable`, `dbReadTable`, `dbExistsTable`, `dbListTables`, `dbListFields`, `dbRemoveTable`
-    - Work as expected
-    - Duplicate tables
-    - Consistency: Data in = data out
-    - SQL keywords as column names
-    - Use quotes in column names and data
     - Character encoding: Non-ASCII characters are preserved
     - Time (as UTC, with or without timezone)
     - `NA` <-> `NULL`
     - 64-bit integers
-- `dbBegin`, `dbCommit`, `dbRollback`
-    - ACID properties
 - `dbGetException`
     - Is available after triggering an error
     - Changes when triggering another error
@@ -146,6 +149,8 @@ Create data in database using the DB's SQL dialect, and compare results in R.
 
 - `dbUnloadDriver`: Deprecated
 - `dbListConnections`: Will be deprecated
+- `dbBegin`, `dbCommit`, `dbRollback`
+    - Transaction testing is potentially out of scope of the `DBItest` package
 
 
 # Inversion of control
