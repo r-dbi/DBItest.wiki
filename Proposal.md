@@ -92,9 +92,7 @@ This section describes a list of features tested by the `DBItest` package. The s
     - Multicolumn + multirow
 - `show` method
 
-### Data translation DB -> R
-
-- Create data in database using the DB's SQL dialect, and compare results in R.
+- Data translation DB -> R: Create data in database using the DB's SQL dialect, and compare results in R.
     - Character encoding: Non-ASCII characters (e.g., Latin-1, cyrillic, and chinese)
       are preserved
     - Time as UTC
@@ -114,11 +112,7 @@ This section describes a list of features tested by the `DBItest` package. The s
 - `dbListTables`, `dbExistsTable`, `dbRemoveTable`
     - Work as expected
     - Create new table just for testing that it appears in `dbListTables`
-
-
-### Data translation R -> DB -> R
-
-- `dbWriteTable`, `dbReadTable`, `dbExistsTable`, `dbListTables`, `dbListFields`, `dbRemoveTable`
+- Data translation R -> DB -> R via `dbWriteTable` and `dbReadTable`
     - SQL keywords as column names
     - Use quotes in column names and data
     - Character encoding: Non-ASCII characters (e.g., Latin-1, cyrillic, and chinese)
