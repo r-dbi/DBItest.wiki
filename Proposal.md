@@ -157,5 +157,4 @@ This section describes a list of features tested by the `DBItest` package. The s
 
 # Open questions
 
-- `test_all()` and `test_some()`, or `test()` with optional argument?
 - Licensing? Copyright holder?
