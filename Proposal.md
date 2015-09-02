@@ -53,8 +53,8 @@ This section describes a list of features tested by the `DBItest` package. The s
 
 ## Connection
 
-- Inherits from the `DBIConnection` class
 - `Driver!dbConnect` and `dbDisconnect`
+    - Inherits from the `DBIConnection` class
     - Repeated load, connect, disconnect, and unload works
 - `dbGetInfo`
     - Are necessary elements present?
@@ -62,8 +62,8 @@ This section describes a list of features tested by the `DBItest` package. The s
 
 ## Results
 
-- Inherits from the `DBIResult` class
 - `Connection!dbSendQuery`
+    - Inherits from the `DBIResult` class
     - Test a query that does not return a result set, e.g.:
 
         ```
