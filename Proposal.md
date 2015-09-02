@@ -43,12 +43,17 @@ This section describes a list of features tested by the `DBItest` package. The s
 ## Driver
 
 - Inherits from the `DBIDriver` class
+
 - `dbGetInfo`
     - Are necessary elements present?
+
 - `dbDataType`
     - Is there an equivalent for each R data type (logical, integer, numeric, date, character, ...)
+
 - Repeated load and unload works
+
 - Constructor exists and is named like the package
+
 - `show` method
 
 ## Connection
@@ -71,6 +76,7 @@ This section describes a list of features tested by the `DBItest` package. The s
         DROP TABLE test;
         ```
     - Test an invalid query
+
 - `dbGetInfo`
     - Are necessary elements present?
     - Test return value for queries that supply constants, e.g.:
@@ -79,17 +85,20 @@ This section describes a list of features tested by the `DBItest` package. The s
         SELECT 1 as a UNION SELECT 2;
         SELECT 1 as a, 2 as b;
         ```
+
 - `dbFetch`, `dbHasCompleted`, `dbClearResult`
     - Fetch single rows
     - Fetch multiple rows
     - Fetch more rows than available
     - Closing result set when fetching only part of the data
     - Queries that don't return results
+
 - `Connection!dbGetQuery`
     - Single values
     - Single columns
     - Single rows
     - Multicolumn + multirow
+
 - `show` method
 
 - Data translation DB -> R: Create data in database using the DB's SQL dialect, and compare results in R.
@@ -105,13 +114,16 @@ This section describes a list of features tested by the `DBItest` package. The s
     - Quoting rules
     - Quote quoted string
     - Check result of `SELECT <dbQuoteString(...)>`, especially for corner cases
+
 - `dbWriteTable` and `dbReadTable`
     - Work as expected
     - Duplicate tables
     - Consistency: Data in = data out
+
 - `dbListTables`, `dbExistsTable`, `dbRemoveTable`
     - Work as expected
     - New table appears in `dbListTables`
+
 - Data translation R -> DB -> R via `dbWriteTable` and `dbReadTable`
     - SQL keywords as column names
     - Use quotes in column names and data
@@ -127,9 +139,11 @@ This section describes a list of features tested by the `DBItest` package. The s
 
 - `dbIsValid`
     - Only an open connection is valid
+
 - `dbGetException`
     - Is available after triggering an error
     - Changes when triggering another error
+
 - `dbListResults`
     - Changes if sending query and clearing result
 
@@ -137,8 +151,10 @@ This section describes a list of features tested by the `DBItest` package. The s
 
 - `dbIsValid`
     - Only an open result set is valid
+
 - `dbColumnInfo`, `dbGetRowsAffected`, `dbGetRowCount`, `dbHasCompleted`, `dbGetStatement`
     - Data in = data out
+
 - `dbBind`
     - Create parametrized query
     - Test with different inputs
