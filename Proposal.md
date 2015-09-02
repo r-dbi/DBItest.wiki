@@ -53,7 +53,7 @@ This section describes a list of features tested by the `DBItest` package. The s
 
 ## Connection
 
-- `Driver!dbConnect` and `Driver!dbDisconnect`
+- `Driver!dbConnect` and `dbDisconnect`
     - Repeated load, connect, disconnect, and unload works
 - `dbGetInfo`
     - Are necessary elements present?
@@ -64,6 +64,7 @@ This section describes a list of features tested by the `DBItest` package. The s
 
 - `Connection!dbSendQuery`
     - Test a query that does not return a result set, e.g.:
+
         ```
         CREATE TABLE test (a integer);
         DROP TABLE test;
@@ -72,6 +73,7 @@ This section describes a list of features tested by the `DBItest` package. The s
 - `dbGetInfo`
     - Are necessary elements present?
     - Test return value for queries that supply constants, e.g.:
+
         ```
         SELECT 1 as a UNION SELECT 2;
         SELECT 1 as a, 2 as b;
