@@ -32,7 +32,7 @@ The tests run on an initially empty database and create/destroy everything they 
 
 # What is tested
 
-This section describes a list of features tested by the `DBItest` package. The first few sections below correspond to sections in the [backend vignette](https://github.com/rstats-db/DBI/blob/master/vignettes/backend.Rmd). Each section or bullet point corresponds to to a tester function. This allows incremental testing packages written from scratch using a [test-first approach](https://en.wikipedia.org/wiki/Test-driven_development) without having too many failing tests. Completing a (part of a) section in the vignette corresponds to a stable state of the driver with a defined feature set and no failing tests. Conversely, the backend vignette should be updated to show how to implement testing right from the start.
+This section describes a list of features tested by the `DBItest` package. The subsections below correspond to sections in the [backend vignette](https://github.com/rstats-db/DBI/blob/master/vignettes/backend.Rmd). Each section or bullet point corresponds to to a tester function. This allows incremental testing packages written from scratch using a [test-first approach](https://en.wikipedia.org/wiki/Test-driven_development) without having too many failing tests. Completing a (part of a) section in the vignette corresponds to a stable state of the driver with a well-defined feature set and no failing tests. Conversely, the backend vignette should be updated to show how to implement testing right from the start.
 
 ## Getting started
 
@@ -47,37 +47,55 @@ This section describes a list of features tested by the `DBItest` package. The f
 - Repeated load and unload works
 - Constructor exists and is named like the package
 - `show` method
+- Inherits from the `DBIDriver` class
 
 ## Connection
 
 - `Driver!dbConnect` and `Driver!dbDisconnect`
     - Repeated load, connect, disconnect, and unload works
+- `dbGetInfo`
+    - Are necessary elements present?
 - `show` method
+- Inherits from the `DBIConnection` class
 
 ## Results
 
-- `dbSendQuery`
+- `Connection!dbSendQuery`
     - Test a query that does not return a result set, e.g.:
         ```
         CREATE TABLE test (a integer);
         DROP TABLE test;
         ```
     - Test an invalid query
-- `dbFetch`, `dbHasCompleted`, `dbClearResult`
-    - Test queries that supply constants, e.g.:
+- `dbGetInfo`
+    - Are necessary elements present?
+    - Test return value for queries that supply constants, e.g.:
         ```
         SELECT 1 as a UNION SELECT 2;
         SELECT 1 as a, 2 as b;
         ```
+- `dbFetch`, `dbHasCompleted`, `dbClearResult`
     - Fetch single rows
     - Fetch multiple rows
     - Fetch more rows than available
-- `dbGetQuery`
+    - Closing result set when fetching only part of the data
+    - Queries that don't return results
+- `Connection!dbGetQuery`
     - Single values
     - Single columns
     - Single rows
     - Multicolumn + multirow
 - `show` method
+- Inherits from the `DBIResult` class
+
+### Data translation DB -> R
+
+- Create data in database using the DB's SQL dialect, and compare results in R.
+    - Character encoding: Non-ASCII characters (e.g., Latin-1, cyrillic, and chinese)
+      are preserved
+    - Time as UTC
+    - NA <-> NULL
+    - 64-bit integers
 
 ## SQL methods
 
@@ -85,65 +103,52 @@ This section describes a list of features tested by the `DBItest` package. The f
     - Quoting rules
     - Quote quoted string
     - Check result of `SELECT <dbQuoteString(...)>`, especially for corner cases
-
 - `dbWriteTable` and `dbReadTable`
     - Work as expected
     - Duplicate tables
     - Consistency: Data in = data out
-    - SQL keywords as column names
-    - Use quotes in column names and data
-
 - `dbListTables`, `dbExistsTable`, `dbRemoveTable`
     - Work as expected
     - Create new table just for testing that it appears in `dbListTables`
 
 
-## General
+### Data translation R -> DB -> R
 
-- Interface compliance: as in `DBI::dbiCheckCompliance`
-- Read-only vs. read-write: In read-only mode, all write requests should result in an error.
-- `dbGetFeature`
-    - Data type is correct (or NA/NULL)
-    
-## Data translation DB -> R
-
-Create data in database using the DB's SQL dialect, and compare results in R.
- 
-- Character encoding: Non-ASCII characters are preserved
-- Time as UTC
-- NA <-> NULL
-- 64-bit integers
-
-## Connection
-
-- `dbIsValid`: When testing `dbListConnections`
-- `dbGetInfo`
-    - Are necessary elements present?
 - `dbWriteTable`, `dbReadTable`, `dbExistsTable`, `dbListTables`, `dbListFields`, `dbRemoveTable`
-    - Character encoding: Non-ASCII characters are preserved
+    - SQL keywords as column names
+    - Use quotes in column names and data
+    - Character encoding: Non-ASCII characters (e.g., Latin-1, cyrillic, and chinese)
+      are preserved
     - Time (as UTC, with or without timezone)
     - `NA` <-> `NULL`
     - 64-bit integers
+
+## Metadata methods
+
+### Connection
+
+- `dbIsValid`
+    - Only an open connection is valid
 - `dbGetException`
     - Is available after triggering an error
     - Changes when triggering another error
 - `dbListResults`
     - Changes if sending query and clearing result
-- `dbSendQuery`
-    - Implicitly, see tests for `Result`
 
+### Result
 
-## Result
-
-- `dbClearResult`, `dbIsValid`
-    - Becomes invalid after clearing
-- `dbFetch`, `dbColumnInfo`, `dbGetRowsAffected`, `dbGetRowCount`, `dbHasCompleted`, `dbGetStatement`
+- `dbIsValid`
+    - Only an open result set is valid
+- `dbColumnInfo`, `dbGetRowsAffected`, `dbGetRowCount`, `dbHasCompleted`, `dbGetStatement`
     - Data in = data out
-    - Closing result set when fetching only part of the data
-    - Queries that don't return results
 - `dbBind`
     - Create parametrized query
     - Test with different inputs
+
+### Full compliance
+
+- Interface compliance: as in `DBI::dbiCheckCompliance`
+- Read-only vs. read-write: In read-only mode, all write requests should result in an error.
 
 ## Not tested
 
