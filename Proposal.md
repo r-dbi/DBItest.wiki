@@ -42,23 +42,50 @@ This section describes a list of features tested by the `DBItest` package: Gener
 
 ## Driver
 
-- `dbConnect`: Tested implicitly
 - `dbGetInfo`
     - Are necessary elements present?
 - `dbDataType`
     - Is there an equivalent for each R data type (logical, integer, numeric, date, character, ...)
-- Repeated load, connect, disconnect, and unload works
+- Repeated load and unload works
 - Constructor exists and is named like the package
+- `show` method
 
-## General
+## Connection
 
-- Interface compliance: as in `DBI::dbiCheckCompliance`
-- Read-only vs. read-write: In read-only mode, all write requests should result in an error.
+- `Driver!dbConnect` and `Driver!dbDisconnect`
+    - Repeated load, connect, disconnect, and unload works
+- `show` method
+
+
+## Results
+
+- `dbSendQuery`
+    - Test a query that does not return a result set, e.g.:
+        ```
+        CREATE TABLE test (a integer);
+        DROP TABLE test;
+        ```
+    - Test an invalid query
+- `dbFetch`, `dbHasCompleted`, `dbClearResult`
+    - Test queries that supply constants
+    - Fetch single rows
+    - Fetch multiple rows
+    - Fetch more rows than available
 - `dbGetQuery`
     - Single values
     - Single columns
     - Single rows
     - Multicolumn + multirow
+- `show` method
+
+## SQL methods
+
+
+
+## General
+
+- Interface compliance: as in `DBI::dbiCheckCompliance`
+- Read-only vs. read-write: In read-only mode, all write requests should result in an error.
 - `dbGetFeature`
     - Data type is correct (or NA/NULL)
     
@@ -73,7 +100,7 @@ Create data in database using the DB's SQL dialect, and compare results in R.
 
 ## Connection
 
-- `dbDisconnect`, `dbIsValid`: When testing `dbListConnections`
+- `dbIsValid`: When testing `dbListConnections`
 - `dbGetInfo`
     - Are necessary elements present?
 - `dbQuoteString`, `dbQuoteIdentifier`
