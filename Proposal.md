@@ -174,4 +174,6 @@ This section describes a list of features tested by the `DBItest` package. The s
 # Open questions
 
 - Arguments for appending and overwriting are defined only for RSQLite. Do we need to extend the `DBI` specification for `dbWriteTable`?
+- I don't undersand "Need specific tests around `dbFetch` only returning some results".
+- Agree on expanding the backend vignette? Authorship?
 - Licensing? Copyright holder?
