@@ -6,7 +6,7 @@ The design goals are:
 - Completeness:  This package should test the entire feature set of DBI
 - Opt-out: There should be a way to opt out of certain tests (e.g., if a part of the DBI is not implemented)
 
-A brief [interface specification](https://github.com/krlmlr/DBItest/wiki/Proposal#interface) and [a list of features tested](https://github.com/krlmlr/DBItest/wiki/Proposal#what-is-tested) are presented below.
+A brief [interface specification](https://github.com/krlmlr/DBItest/wiki/Proposal#interface) and [a list of features tested](https://github.com/krlmlr/DBItest/wiki/Proposal#what-is-tested) are presented below. The description of an alternative interface that uses inversion of control has been moved to a [separate page](Inversion).
 
 # Interface
 
