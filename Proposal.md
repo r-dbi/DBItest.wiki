@@ -16,7 +16,7 @@ This section describes the contract that DBI backends must follow to use the `DB
 
 The package exports *tester functions* which test a certain aspect of the DBI interface, as described below. Each tester function allows tweaking and/or skipping tests via a simple key-value interface (named list provided by the caller). These functions are intended to be called by files living in `tests/testthat`. Testing is tightly coupled with `testthat` -- the tester functions will call `testthat::context()` and `testthat::test_that()` as appropriate. Support for `RUnit` can be added later if necessary.
 
-The driver and the connection arguments are stored in a *context*. There is one active context that is used by default when no context is given explicitly. This avoids specifying the same information each and every time, and simplifies creating the tests and interactive use.
+The driver and the connection arguments are stored in a *context*. There is one active context that is used by default when no context is given explicitly. This avoids specifying the same information with each call, and simplifies creating the tests and interactive use.
 
 Examples:
 
@@ -32,7 +32,7 @@ The tests run on an initially empty database and create/destroy everything they 
 
 # What is tested
 
-This section describes a list of features tested by the `DBItest` package. The subsections below correspond to sections in the [backend vignette](https://github.com/rstats-db/DBI/blob/master/vignettes/backend.Rmd) ([permalink](https://github.com/rstats-db/DBI/blob/f5bd553d0223f1e937bdef686b104a92bd4eaf65/vignettes/backend.Rmd)). Each section or bullet point corresponds to to a tester function. This allows incremental testing packages written from scratch using a [test-first approach](https://en.wikipedia.org/wiki/Test-driven_development) without having too many failing tests. Completing a (part of a) section in the vignette corresponds to a stable state of the driver with a well-defined feature set and no failing tests. Conversely, the backend vignette should be updated to show how to implement testing right from the start.
+This section describes a list of features tested by the `DBItest` package. The subsections below correspond to sections in the [backend vignette](https://github.com/rstats-db/DBI/blob/master/vignettes/backend.Rmd) ([permalink](https://github.com/rstats-db/DBI/blob/f5bd553d0223f1e937bdef686b104a92bd4eaf65/vignettes/backend.Rmd)). Each section or bullet point corresponds to to a tester function. This allows testing packages written from scratch incrementally using a [test-first approach](https://en.wikipedia.org/wiki/Test-driven_development) without having too many failing tests. Completing a (part of a) section in the vignette corresponds to a stable state of the driver with a well-defined feature set and (ideally) no failing tests. Conversely, the backend vignette should be updated to show how to implement testing right from the start.
 
 ## Getting started
 
