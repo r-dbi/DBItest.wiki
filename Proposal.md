@@ -42,6 +42,7 @@ This section describes a list of features tested by the `DBItest` package. The s
 
 ## Driver
 
+- Inherits from the `DBIDriver` class
 - `dbGetInfo`
     - Are necessary elements present?
 - `dbDataType`
@@ -49,19 +50,19 @@ This section describes a list of features tested by the `DBItest` package. The s
 - Repeated load and unload works
 - Constructor exists and is named like the package
 - `show` method
-- Inherits from the `DBIDriver` class
 
 ## Connection
 
+- Inherits from the `DBIConnection` class
 - `Driver!dbConnect` and `dbDisconnect`
     - Repeated load, connect, disconnect, and unload works
 - `dbGetInfo`
     - Are necessary elements present?
 - `show` method
-- Inherits from the `DBIConnection` class
 
 ## Results
 
+- Inherits from the `DBIResult` class
 - `Connection!dbSendQuery`
     - Test a query that does not return a result set, e.g.:
 
@@ -90,7 +91,6 @@ This section describes a list of features tested by the `DBItest` package. The s
     - Single rows
     - Multicolumn + multirow
 - `show` method
-- Inherits from the `DBIResult` class
 
 ### Data translation DB -> R
 
