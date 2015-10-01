@@ -66,8 +66,6 @@ This section describes a list of features tested by the `DBItest` package. The s
 - `dbDataType`
     - Is there an equivalent for each R data type (logical, integer, numeric, date, character, ...)
 
-- Repeated load and unload works
-
 - Constructor exists and is named like the package
 
 - `show` method
