@@ -63,9 +63,6 @@ This section describes a list of features tested by the `DBItest` package. The s
 
 - Inherits from the `DBIDriver` class
 
-- `dbGetInfo`
-    - Are necessary elements present?
-
 - `dbDataType`
     - Is there an equivalent for each R data type (logical, integer, numeric, date, character, ...)
 
